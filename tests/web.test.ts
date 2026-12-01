@@ -129,7 +129,7 @@ test("checkDuration accepts whole minutes within the settings", () => {
   assert.deepEqual(checkDuration(10, { minimumMinutes: 5, maximumMinutes: 30 }), { ok: true });
 });
 
-test("the example works out Example Studio's deposit and cancellation terms", () => {
+test("the example works out Example Shop's deposit and cancellation terms", () => {
   const startsAt = new Date("2026-03-10T09:00:00Z");
   assert.deepEqual(bookingTerms(startsAt, new Date("2026-03-02T12:00:00Z")), {
     duration: { ok: true }, deposit: 1750, balance: 7750, payBy: new Date("2026-03-02T12:35:00Z"),

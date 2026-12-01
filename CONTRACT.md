@@ -47,7 +47,7 @@ No service, account or stored data.
 - `node --test tests/web.test.ts` (web, required-local; tools: node 26.5)
 
 ## Scenarios and presentation
-Example Studio books a Relaxing Massage and a Deep Facial (15500) paid partly with a 6000 gift card: the customer pays a 1750 deposit online and 7750 at the studio. Cancelling two days ahead refunds the deposit and keeps the card; cancelling the evening before keeps the deposit and uses up the card. A shop that takes no deposits sets `depositPercent` to 0.
+Example Shop books Example service 1 and Example service 2 (15500) paid partly with a 6000 gift card: the customer pays a 1750 deposit online and 7750 at the shop. Cancelling two days ahead refunds the deposit and keeps the card; cancelling the evening before keeps the deposit and uses up the card. A shop that takes no deposits sets `depositPercent` to 0.
 
 ## Updates and removal
 Patch updates replace the files only; the component keeps no data. Changing a setting changes the terms of new bookings only if the application stores what it charged.

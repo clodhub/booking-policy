@@ -1,6 +1,6 @@
 {
   "name": "booking-policy",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "sourceRevision": "219d7dc979278f850fe0efd83c5e11eee26c3217",
   "title": "Booking policy",
   "description": "A shop's booking terms as pure functions: the deposit and the balance after a gift card, the free cancellation period and who gets a refund, when a late cancellation uses up a gift card, how long an unpaid booking holds its time, when a payment checkout expires, and the allowed booking lengths.",
@@ -92,7 +92,7 @@
     "integration": "Pure functions on the web and the server (`web/index.ts`, `server/index.ts`). The booking page calls `depositAndBalance` to show what is paid now; the reservations component calls the same functions with the same settings when it creates the checkout (`checkoutExpiry`), counts the bookings that hold a gift card (`holdActive`), previews a cancellation (`refundEligible`, `freeCancellationDeadline`) and cancels (`refundEligible` for the deposit, `cardConsumedByCancellation` for the gift card). Amounts are integers in minor units.",
     "infrastructure": "No service, account or stored data.",
     "verification": "`tests/web.test.ts` checks the settings template and its limits, the deposit and balance against the source's own `giftCardAmounts` run on 18 cases, other percentages, the strict deadline (exactly the free period before the start is late), owner and customer cancellations with and without a deposit, a card-only booking keeping its card when cancelled early, the hold boundary, the checkout expiry in whole seconds with the provider's limits, durations, and the example. The class suite (`classes/booking-policy-class/check.mjs`) checks the same contract against any implementation.",
-    "scenarios": "Example Studio books a Relaxing Massage and a Deep Facial (15500) paid partly with a 6000 gift card: the customer pays a 1750 deposit online and 7750 at the studio. Cancelling two days ahead refunds the deposit and keeps the card; cancelling the evening before keeps the deposit and uses up the card. A shop that takes no deposits sets `depositPercent` to 0.",
+    "scenarios": "Example Shop books Example service 1 and Example service 2 (15500) paid partly with a 6000 gift card: the customer pays a 1750 deposit online and 7750 at the shop. Cancelling two days ahead refunds the deposit and keeps the card; cancelling the evening before keeps the deposit and uses up the card. A shop that takes no deposits sets `depositPercent` to 0.",
     "updates": "Patch updates replace the files only; the component keeps no data. Changing a setting changes the terms of new bookings only if the application stores what it charged."
   },
   "agentInstructions": "Select this component for the booking-policy slot of any shop that takes bookings. Set `depositPercent` and `freeCancellationHours` from the recipe's answers; leave `holdMinutes` and `checkoutMinutes` at their defaults unless the payment provider changes its checkout limits; set `minimumMinutes` and `maximumMinutes` to the shortest and longest booking the shop's catalogue allows. Connect the provided `booking-policy` to the reservations component.",

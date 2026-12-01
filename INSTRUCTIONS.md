@@ -3,7 +3,7 @@
 ## For the agent
 Select this component for the booking-policy slot of any shop that takes bookings. Set `depositPercent` and `freeCancellationHours` from the recipe's answers; leave `holdMinutes` and `checkoutMinutes` at their defaults unless the payment provider changes its checkout limits; set `minimumMinutes` and `maximumMinutes` to the shortest and longest booking the shop's catalogue allows. Connect the provided `booking-policy` to the reservations component.
 
-- Select package `pkg:clod/com.clodhub/booking-policy` version `0.1.0`.
+- Select package `pkg:clod/com.clodhub/booking-policy` version `0.2.0`.
 - Settings to configure:
   - `depositPercent` (integer; optional; default `50`)
   - `freeCancellationHours` (integer; optional; default `24`)
